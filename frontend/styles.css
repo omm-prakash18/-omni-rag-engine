@@ -673,7 +673,12 @@ a { text-decoration: none; color: inherit; }
   .stage-step { border-right: none; border-bottom: 1px solid rgba(147, 130, 117, 0.15); }
   .stage-step:last-child { border-bottom: none; }
 }
+.hero-punchline { color: var(--text-primary); }
 @media (max-width: 600px) {
+  .nav-inner { gap: 0.5rem; }
+  .nav-actions { gap: 0.3rem; }
+  .nav-actions .nav-btn-outline, .nav-btn-dark { padding: 0.35rem 0.55rem; font-size: 0.72rem; }
+  .nav-btn-dark { white-space: nowrap; }
   .hero-stats { flex-wrap: wrap; gap: 0.75rem; }
   .stat-divider { display: none; }
   .graph-legend { display: none; }

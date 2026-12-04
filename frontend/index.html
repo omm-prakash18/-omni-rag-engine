@@ -45,7 +45,7 @@
 
       <p class="hero-subtitle">
         Bloomberg says 3.2%. Reuters says 3.9%. The WSJ says something else.<br/>
-        <strong style="color:var(--cream)">Omni finds the gap — and tells you exactly why.</strong>
+        <strong class="hero-punchline">Omni finds the gap — and tells you exactly why.</strong>
       </p>
 
       <div class="hero-stats">
@@ -74,7 +74,7 @@
               <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </span>
-          <input type="text" id="queryInput"
+          <input type="text" id="queryInput" aria-label="Question to analyze"
                  placeholder="e.g. What's the inflation outlook for 2026?"
                  value="What's the inflation outlook for 2026?"
                  required autocomplete="off" />
@@ -203,7 +203,7 @@
 
           <div class="filter-group">
             <span class="filter-label">Min Confidence:</span>
-            <input type="range" class="conf-slider-bar" id="minConfSlider" min="50" max="95" value="50" oninput="handleConfSliderChange(this.value)" />
+            <input type="range" class="conf-slider-bar" id="minConfSlider" aria-label="Minimum confidence" min="50" max="95" value="50" oninput="handleConfSliderChange(this.value)" />
             <span class="conf-val-badge" id="minConfBadge">50%+</span>
           </div>
         </div>
@@ -219,7 +219,7 @@
           <span class="date-display-badge" id="temporalDateBadge">Full Range</span>
         </div>
         <div class="temporal-range-wrap">
-          <input type="range" class="temporal-slider-bar" id="temporalSlider"
+          <input type="range" class="temporal-slider-bar" id="temporalSlider" aria-label="Recency weighting"
                  min="0" max="100" value="100"
                  oninput="handleTemporalSlide(this.value)" />
           <div class="temporal-ticks">
@@ -330,27 +330,27 @@
 
       <form id="customIngestForm" onsubmit="handleCustomIngestSubmit(event)" style="display:flex; flex-direction:column; gap:1rem;">
         <div>
-          <label style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Source Name *</label>
+          <label for="ingestSourceName" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Source Name *</label>
           <input type="text" id="ingestSourceName" placeholder="e.g. Wall Street Journal, Reuters, Internal Report" required class="modal-input" />
         </div>
 
         <div>
-          <label style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Headline / Title *</label>
+          <label for="ingestTitle" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Headline / Title *</label>
           <input type="text" id="ingestTitle" placeholder="e.g. US CPI Inflation print adjusted" required class="modal-input" />
         </div>
 
         <div>
-          <label style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Article Content / Raw Snippet *</label>
+          <label for="ingestContent" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:0.35rem;">Article Content / Raw Snippet *</label>
           <textarea id="ingestContent" rows="5" placeholder="Paste article text containing metrics or claims..." required class="modal-input" style="resize:vertical;"></textarea>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
           <div>
-            <label style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:0.25rem;">Author (Optional)</label>
+            <label for="ingestAuthor" style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:0.25rem;">Author (Optional)</label>
             <input type="text" id="ingestAuthor" placeholder="Author name" class="modal-input" />
           </div>
           <div>
-            <label style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:0.25rem;">URL (Optional)</label>
+            <label for="ingestUrl" style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:0.25rem;">URL (Optional)</label>
             <input type="url" id="ingestUrl" placeholder="https://..." class="modal-input" />
           </div>
         </div>
